@@ -1,0 +1,40 @@
+<html>
+<head>
+<title>urls.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #7a7e85;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #bcbec4;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+urls.py</font>
+</center></td></tr></table>
+<pre><span class="s0"># from django.contrib import admin</span>
+<span class="s0"># from django.urls import path</span>
+<span class="s0"># from . import views</span>
+<span class="s0"># urlpatterns = [</span>
+<span class="s0">#     path('', views.welcome_view, name='welcome_view'),</span>
+<span class="s0"># ]</span>
+
+<span class="s0"># from django.urls import path</span>
+<span class="s0"># from . import views</span>
+<span class="s0"># urlpatterns = [</span>
+<span class="s0">#     path('books/', views.book_list, name='book_list'),</span>
+<span class="s0"># ]</span>
+
+<span class="s2">from </span><span class="s1">django</span><span class="s3">.</span><span class="s1">urls </span><span class="s2">import </span><span class="s1">path</span>
+<span class="s2">from </span><span class="s3">. </span><span class="s2">import </span><span class="s1">views</span>
+<span class="s1">urlpatterns </span><span class="s3">= [</span>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'books/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">book_list</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'book_list'</span><span class="s3">),</span>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">&quot;books/&lt;int:id&gt;/&quot;</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">book_detail</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">&quot;book_detail&quot;</span><span class="s3">),</span>
+<span class="s3">]</span>
+</pre>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.env/
+*.env
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+
+# VSCode / PyCharm project settings
+.idea/
+.vscode/
+
+# Local development settings
+*.local
+.env.*
+
+# Static and build files
+staticfiles/
+static/
+build/
+dist/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Coverage / test reports
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+
+# Migrations (optional — chỉ ignore nếu bạn muốn tạo lại từ đầu)
+# */migrations/*.py
+# !*/migrations/__init__.py

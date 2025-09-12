@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-3">
+  <h4>Book Details</h4>
+  <hr>
+  <p><span class="text-info">Title:</span> {{ book.title }}</p>
+  <p><span class="text-info">Publisher:</span> {{ book.publisher }}</p>
+  <p><span class="text-info">Publication Date:</span> {{ book.publication_date }}</p>
+  <p><span class="text-info">Overall Rating:</span>
+    <span class="badge badge-primary">{{ book_rating }}</span>
+  </p>
+
+  <h4>Review Comments</h4>
+  <hr>
+  {% for review in reviews %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <p><span class="text-info">Review comment:</span> {{ review.content }}</p>
+        <p><span class="text-info">Created on:</span> {{ review.date_created }}</p>
+        {% if review.date_edited %}
+        <p><span class="text-info">Modified on:</span> {{ review.date_edited }}</p>
+        {% endif %}
+        <p><span class="text-info">Rating:</span> <span class="badge badge-secondary">{{ review.rating }}</span></p>
+        <p><span class="text-info">Creator:</span> {{ review.creator }}</p>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">No reviews yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

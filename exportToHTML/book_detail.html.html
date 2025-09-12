@@ -1,0 +1,50 @@
+<html>
+<head>
+<title>book_detail.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #d5b778;}
+.s2 { color: #bababa;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+book_detail.html</font>
+</center></td></tr></table>
+<pre><span class="s0">{% extends 'base.html' %}</span>
+<span class="s0">{% block content %}</span>
+<span class="s1">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;container mt-3&quot;</span><span class="s1">&gt;</span>
+  <span class="s1">&lt;h4&gt;</span><span class="s0">Book Details</span><span class="s1">&lt;/h4&gt;</span>
+  <span class="s1">&lt;hr&gt;</span>
+  <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Title:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ book.title }}</span><span class="s1">&lt;/p&gt;</span>
+  <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Publisher:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ book.publisher }}</span><span class="s1">&lt;/p&gt;</span>
+  <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Publication Date:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ book.publication_date }}</span><span class="s1">&lt;/p&gt;</span>
+  <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Overall Rating:</span><span class="s1">&lt;/span&gt;</span>
+    <span class="s1">&lt;span </span><span class="s2">class</span><span class="s3">=&quot;badge badge-primary&quot;</span><span class="s1">&gt;</span><span class="s0">{{ book_rating }}</span><span class="s1">&lt;/span&gt;</span>
+  <span class="s1">&lt;/p&gt;</span>
+
+  <span class="s1">&lt;h4&gt;</span><span class="s0">Review Comments</span><span class="s1">&lt;/h4&gt;</span>
+  <span class="s1">&lt;hr&gt;</span>
+  <span class="s0">{% for review in reviews %}</span>
+    <span class="s1">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;card mb-3&quot;</span><span class="s1">&gt;</span>
+      <span class="s1">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;card-body&quot;</span><span class="s1">&gt;</span>
+        <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Review comment:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ review.content }}</span><span class="s1">&lt;/p&gt;</span>
+        <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Created on:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ review.date_created }}</span><span class="s1">&lt;/p&gt;</span>
+        <span class="s0">{% if review.date_edited %}</span>
+        <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Modified on:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ review.date_edited }}</span><span class="s1">&lt;/p&gt;</span>
+        <span class="s0">{% endif %}</span>
+        <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Rating:</span><span class="s1">&lt;/span&gt; &lt;span </span><span class="s2">class</span><span class="s3">=&quot;badge badge-secondary&quot;</span><span class="s1">&gt;</span><span class="s0">{{ review.rating }}</span><span class="s1">&lt;/span&gt;&lt;/p&gt;</span>
+        <span class="s1">&lt;p&gt;&lt;span </span><span class="s2">class</span><span class="s3">=&quot;text-info&quot;</span><span class="s1">&gt;</span><span class="s0">Creator:</span><span class="s1">&lt;/span&gt; </span><span class="s0">{{ review.creator }}</span><span class="s1">&lt;/p&gt;</span>
+      <span class="s1">&lt;/div&gt;</span>
+    <span class="s1">&lt;/div&gt;</span>
+  <span class="s0">{% empty %}</span>
+    <span class="s1">&lt;p </span><span class="s2">class</span><span class="s3">=&quot;text-muted&quot;</span><span class="s1">&gt;</span><span class="s0">No reviews yet.</span><span class="s1">&lt;/p&gt;</span>
+  <span class="s0">{% endfor %}</span>
+<span class="s1">&lt;/div&gt;</span>
+<span class="s0">{% endblock %}</span></pre>
+</body>
+</html>
