@@ -20,7 +20,10 @@ class BookAdmin(admin.ModelAdmin):
                                        obj.isbn[12:13])
 
 class ReviewAdmin(admin.ModelAdmin):
-    fields = ('content', 'rating', 'creator', 'book')
+    fieldsets = (
+        ("Linkage", {"fields": ("creator", "book")}),
+        ("Review content", {"fields": ("content", "rating")}),
+    )
 
 # Register your models here.
 admin.site.register(Publisher)
