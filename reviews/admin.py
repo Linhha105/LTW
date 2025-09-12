@@ -2,9 +2,18 @@ from django.contrib import admin
 
 # Register your models here.
 from reviews.models import (Publisher, Contributor, Book,
-          BookContributor, Review)
+                            BookContributor, Review)
+
+
 class BookAdmin(admin.ModelAdmin):
-    list_display = ('title', 'isbn')
+    list_display = ('title', 'isbn13')
+
+    def isbn13(self, obj):
+        """ '9780316769174' => '978-0-31-676917-4' """
+        return "{}-{}-{}-{}-{}".format(obj.isbn[0:3],
+                                       obj.isbn[3:4], obj.isbn[4:6], obj.isbn[6:12],
+                                       obj.isbn[12:13])
+
 
 # Register your models here.
 admin.site.register(Publisher)
