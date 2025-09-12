@@ -21,8 +21,8 @@ class BookAdmin(admin.ModelAdmin):
 
 class ReviewAdmin(admin.ModelAdmin):
     fieldsets = (
-        ("Linkage", {"fields": ("creator", "book")}),
-        ("Review content", {"fields": ("content", "rating")}),
+        (None, {'fields': ('creator', 'book')}),
+        ('Review content', {'fields': ('content', 'rating')})
     )
 
 # Register your models here.
