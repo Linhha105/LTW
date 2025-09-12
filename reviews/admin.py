@@ -19,10 +19,12 @@ class BookAdmin(admin.ModelAdmin):
                                        obj.isbn[3:4], obj.isbn[4:6], obj.isbn[6:12],
                                        obj.isbn[12:13])
 
+class ReviewAdmin(admin.ModelAdmin):
+    fields = ('content', 'rating', 'creator', 'book')
 
 # Register your models here.
 admin.site.register(Publisher)
 admin.site.register(Contributor)
 admin.site.register(Book, BookAdmin)
 admin.site.register(BookContributor)
-admin.site.register(Review)
+admin.site.register(Review, ReviewAdmin)
