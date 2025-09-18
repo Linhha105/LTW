@@ -6,7 +6,9 @@ from reviews.models import (Publisher, Contributor, Book,
 
 
 class BookAdmin(admin.ModelAdmin):
+    date_hierarchy = 'publication_date'
     list_display = ('title', 'isbn13', 'has_isbn')
+    list_filter = ('publisher', 'publication_date')
 
     @admin.display(ordering='isbn', description='ISBN-13',
                    empty_value='-/-')

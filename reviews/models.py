@@ -78,8 +78,8 @@ class Review(models.Model):
          Book,
          on_delete=models.CASCADE,
          help_text="The Book that this review is for.")
-from django.db import models
 
+from django.db import models
 class Contributor(models.Model):
     first_names = models.CharField(max_length=100)
     last_names = models.CharField(max_length=100)
