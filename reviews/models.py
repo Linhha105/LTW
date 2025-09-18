@@ -78,3 +78,16 @@ class Review(models.Model):
          Book,
          on_delete=models.CASCADE,
          help_text="The Book that this review is for.")
+from django.db import models
+
+class Contributor(models.Model):
+    first_names = models.CharField(max_length=100)
+    last_names = models.CharField(max_length=100)
+
+    def initialled_name(self):
+        # Tạo chuỗi chứa chữ cái đầu của mỗi phần tên
+        initials = ''.join([name[0] for name in self.first_names.split()])
+        return initials
+
+    def __str__(self):
+        return self.initialled_name()  # Sử dụng phương thức initialled_name để hiển thị
