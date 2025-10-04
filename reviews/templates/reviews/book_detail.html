@@ -12,6 +12,9 @@
 
   <h4>Review Comments</h4>
   <hr>
+   <a href="{% url 'review_create' book.pk %}" class="btn btn-success mb-3">
+  Add Review
+</a>
   {% for review in reviews %}
     <div class="card mb-3">
       <div class="card-body">
@@ -22,6 +25,9 @@
         {% endif %}
         <p><span class="text-info">Rating:</span> <span class="badge badge-secondary">{{ review.rating }}</span></p>
         <p><span class="text-info">Creator:</span> {{ review.creator }}</p>
+         <a href="{% url 'review_edit' book.pk review.pk %}" class="btn btn-sm btn-warning mt-2">
+         Edit Review
+        </a>
       </div>
     </div>
   {% empty %}

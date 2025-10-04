@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}
+  {% if form.is_valid and search_text %}
+    Search Results for {{ search_text }}
+  {% else %}
+    Book Search
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <h2>Search for Books</h2>
+
+  <form method="get" action="{% url 'book_search' %}">
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  {% if form.is_valid and search_text %}
+    <h3>Search Results for <em>{{ search_text }}</em></h3>
+  {% endif %}
+
+  {% if books %}
+    <ul class="list-group">
+      {% for book in books %}
+        <li class="list-group-item">
+          <strong>
+              {{ book.title }}
+          </strong>
+          <div>
+            {% for c in book.contributors.all %}
+              {{ c.last_names }} {{ c.first_names }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+              <em>No contributors</em>
+            {% endfor %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    {% if form.is_valid and search_text %}
+      <p>No results found.</p>
+    {% endif %}
+  {% endif %}
+{% endblock %}

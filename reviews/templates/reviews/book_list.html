@@ -1,33 +1,33 @@
-
 {% extends 'base.html' %}
 {% block content %}
+<h2>Books</h2>
+
 <ul class="list-group">
-  {% for item in book_list %}
-  <li class="list-group-item">
-      <span class="text-info">Title: </span> <span>{{ item.book.title }}</span>
-      <br>
-      <span class="text-info">Publisher: </span>
-      <span>{{ item.book.publisher }}</span>
-      <br>
-      <span class="text-info">Publication Date: </span>
-      <span>{{ item.book.publication_date }}</span>
-      <br>
+  {% for book_detail in book_list %}
+    <li class="list-group-item">
+      <span class="text-info">Title: </span> <span>{{ book_detail.title }}</span><br>
+      <span class="text-info">Publisher: </span> <span>{{ book_detail.publisher }}</span><br>
+      <span class="text-info">Publication Date: </span> <span>{{ book_detail.publication_date }}</span><br>
+
       <span class="text-info">Rating: </span>
-      <span class="badge badge-primary badge-pill">
-{{ item.book_rating }}</span>
-      <br>
+      <span class="badge badge-primary badge-pill">{{ book_detail.overall_rating }}</span><br>
+
       <span class="text-info">Number of reviews: </span>
-      <span>{{ item.number_of_reviews }}</span>
-      <br>
-      {% if item.book_rating is null %}
-      <span class="text-secondary">Provide a rating and write
-the first review for this book.</span>
-      <br>
+      <span>{{ book_detail.number_of_reviews }}</span><br>
+
+      {% if not book_detail.overall_rating %}
+        <span class="text-secondary">
+          Provide a rating and write the first review for this book.
+        </span><br>
       {% endif %}
+
       <a class="btn btn-primary btn-sm active" role="button"
-aria-pressed="true" href="/books/{{ item.book.id}}/">
-Reviews</a></li>
-  </li>
+         href="{% url 'book_detail' book_detail.id %}">
+        Reviews
+      </a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No books yet.</li>
   {% endfor %}
 </ul>
 {% endblock %}

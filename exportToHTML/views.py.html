@@ -4,11 +4,10 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <style type="text/css">
 .s0 { color: #bcbec4;}
-.s1 { color: #7a7e85;}
-.s2 { color: #cf8e6d;}
-.s3 { color: #bcbec4;}
-.s4 { color: #6aab73;}
-.s5 { color: #2aacb8;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
 </style>
 </head>
 <body bgcolor="#1e1f22">
@@ -18,66 +17,152 @@
 views.py</font>
 </center></td></tr></table>
 <pre>
-<span class="s1"># from django.shortcuts import render</span>
-<span class="s1">#</span>
-<span class="s1"># def index(request):</span>
-<span class="s1">#     name = &quot;world&quot;</span>
-<span class="s1">#     return render(request, &quot;base1.html&quot;, {&quot;name&quot;: name})</span>
-<span class="s1">#</span>
-<span class="s1"># def search(request):</span>
-<span class="s1">#     search_term = request.GET.get(&quot;search&quot;, &quot;&quot;)</span>
-<span class="s1">#     return render(request, &quot;search.html&quot;, {&quot;search_term&quot;: search_term})</span>
-<span class="s1">#</span>
-<span class="s1"># # from django.http import HttpResponse</span>
-<span class="s1"># # from .models import Book</span>
-<span class="s1"># # def welcome_view(request):</span>
-<span class="s1"># #      message = f&quot;&lt;html&gt;&lt;h1&gt;Welcome to Bookr!&lt;/h1&gt; &lt;p&gt;{Book.objects.count()} books and counting!&lt;/p&gt;&lt;/html&gt;&quot;</span>
-<span class="s1"># #      return HttpResponse(message)</span>
-<span class="s1">#</span>
-<span class="s1"># from django.shortcuts import render</span>
-<span class="s1"># def welcome_view (request):</span>
-<span class="s1">#     return render(request, 'base1.html')</span>
+<span class="s1">from </span><span class="s0">django</span><span class="s2">.</span><span class="s0">shortcuts </span><span class="s1">import </span><span class="s0">render</span><span class="s2">, </span><span class="s0">get_object_or_404</span><span class="s2">, </span><span class="s0">redirect</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">models </span><span class="s1">import </span><span class="s0">Book</span><span class="s2">, </span><span class="s0">Contributor</span><span class="s2">, </span><span class="s0">Publisher</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">forms </span><span class="s1">import </span><span class="s0">PublisherForm</span>
+<span class="s1">from </span><span class="s0">django</span><span class="s2">.</span><span class="s0">contrib </span><span class="s1">import </span><span class="s0">messages</span>
 
-<span class="s2">from </span><span class="s0">django</span><span class="s3">.</span><span class="s0">shortcuts </span><span class="s2">import </span><span class="s0">render</span><span class="s3">, </span><span class="s0">get_object_or_404</span>
-<span class="s2">from </span><span class="s3">.</span><span class="s0">models </span><span class="s2">import </span><span class="s0">Book</span>
-<span class="s2">from </span><span class="s3">.</span><span class="s0">utils </span><span class="s2">import </span><span class="s0">average_rating</span>
-<span class="s2">def </span><span class="s0">index</span><span class="s3">(</span><span class="s0">request</span><span class="s3">):</span>
-    <span class="s2">return </span><span class="s0">render</span><span class="s3">(</span><span class="s0">request</span><span class="s3">, </span><span class="s4">&quot;base1.html&quot;</span><span class="s3">)</span>
-<span class="s2">def </span><span class="s0">book_search</span><span class="s3">(</span><span class="s0">request</span><span class="s3">):</span>
-    <span class="s0">search_text </span><span class="s3">= </span><span class="s0">request</span><span class="s3">.</span><span class="s0">GET</span><span class="s3">.</span><span class="s0">get</span><span class="s3">(</span><span class="s4">&quot;search&quot;</span><span class="s3">, </span><span class="s4">&quot;&quot;</span><span class="s3">)</span>
-    <span class="s2">return </span><span class="s0">render</span><span class="s3">(</span><span class="s0">request</span><span class="s3">,</span><span class="s4">&quot;reviews/search-results.html&quot;</span><span class="s3">,{</span><span class="s4">&quot;search_text&quot;</span><span class="s3">: </span><span class="s0">search_text</span><span class="s3">})</span>
-<span class="s2">def </span><span class="s0">book_list</span><span class="s3">(</span><span class="s0">request</span><span class="s3">):</span>
-      <span class="s0">books </span><span class="s3">= </span><span class="s0">Book</span><span class="s3">.</span><span class="s0">objects</span><span class="s3">.</span><span class="s0">all</span><span class="s3">()</span>
-      <span class="s0">book_list </span><span class="s3">= []</span>
-      <span class="s2">for </span><span class="s0">book </span><span class="s2">in </span><span class="s0">books</span><span class="s3">:</span>
-         <span class="s0">reviews </span><span class="s3">= </span><span class="s0">book</span><span class="s3">.</span><span class="s0">review_set</span><span class="s3">.</span><span class="s0">all</span><span class="s3">()</span>
-         <span class="s2">if </span><span class="s0">reviews</span><span class="s3">:</span>
-             <span class="s0">book_rating </span><span class="s3">= </span><span class="s0">average_rating</span><span class="s3">([</span><span class="s0">review</span><span class="s3">.</span><span class="s0">rating </span><span class="s2">for </span><span class="s0">review </span><span class="s2">in </span><span class="s0">reviews</span><span class="s3">])</span>
-             <span class="s0">number_of_reviews </span><span class="s3">= </span><span class="s0">len</span><span class="s3">(</span><span class="s0">reviews</span><span class="s3">)</span>
-         <span class="s2">else</span><span class="s3">:</span>
-              <span class="s0">book_rating </span><span class="s3">= </span><span class="s2">None</span>
-              <span class="s0">number_of_reviews </span><span class="s3">= </span><span class="s5">0</span>
-         <span class="s0">book_list</span><span class="s3">.</span><span class="s0">append</span><span class="s3">({</span><span class="s4">'book'</span><span class="s3">: </span><span class="s0">book</span><span class="s3">,</span>
-                           <span class="s4">'book_rating'</span><span class="s3">: </span><span class="s0">book_rating</span><span class="s3">,</span>
-                           <span class="s4">'number_of_reviews'</span><span class="s3">: </span><span class="s0">number_of_reviews</span><span class="s3">})</span>
-      <span class="s0">context </span><span class="s3">= {</span>
-         <span class="s4">'book_list'</span><span class="s3">: </span><span class="s0">book_list</span>
-      <span class="s3">}</span>
-      <span class="s2">return </span><span class="s0">render</span><span class="s3">(</span><span class="s0">request</span><span class="s3">, </span><span class="s4">'reviews/book_list.html'</span><span class="s3">, </span><span class="s0">context</span><span class="s3">)</span>
 
-<span class="s2">def </span><span class="s0">book_detail</span><span class="s3">(</span><span class="s0">request</span><span class="s3">, </span><span class="s0">id</span><span class="s3">):</span>
-    <span class="s0">book </span><span class="s3">= </span><span class="s0">get_object_or_404</span><span class="s3">(</span><span class="s0">Book</span><span class="s3">, </span><span class="s0">id</span><span class="s3">=</span><span class="s0">id</span><span class="s3">)</span>
-    <span class="s0">reviews </span><span class="s3">= </span><span class="s0">book</span><span class="s3">.</span><span class="s0">review_set</span><span class="s3">.</span><span class="s0">all</span><span class="s3">()</span>
-    <span class="s2">if </span><span class="s0">reviews</span><span class="s3">:</span>
-        <span class="s0">book_rating </span><span class="s3">= </span><span class="s0">average_rating</span><span class="s3">([</span><span class="s0">review</span><span class="s3">.</span><span class="s0">rating </span><span class="s2">for </span><span class="s0">review </span><span class="s2">in </span><span class="s0">reviews</span><span class="s3">])</span>
-    <span class="s2">else</span><span class="s3">:</span>
-        <span class="s0">book_rating </span><span class="s3">= </span><span class="s2">None</span>
-    <span class="s0">context </span><span class="s3">= {</span>
-        <span class="s4">&quot;book&quot;</span><span class="s3">: </span><span class="s0">book</span><span class="s3">,</span>
-        <span class="s4">&quot;book_rating&quot;</span><span class="s3">: </span><span class="s0">book_rating</span><span class="s3">,</span>
-        <span class="s4">&quot;reviews&quot;</span><span class="s3">: </span><span class="s0">reviews</span><span class="s3">,</span>
-    <span class="s3">}</span>
-    <span class="s2">return </span><span class="s0">render</span><span class="s3">(</span><span class="s0">request</span><span class="s3">, </span><span class="s4">&quot;reviews/book_detail.html&quot;</span><span class="s3">, </span><span class="s0">context</span><span class="s3">)</span>
+<span class="s1">def </span><span class="s0">publisher_edit</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s0">pk</span><span class="s2">=</span><span class="s1">None</span><span class="s2">):</span>
+    <span class="s1">if </span><span class="s0">pk </span><span class="s1">is not None</span><span class="s2">:</span>
+        <span class="s0">publisher </span><span class="s2">= </span><span class="s0">get_object_or_404</span><span class="s2">(</span><span class="s0">Publisher</span><span class="s2">, </span><span class="s0">pk</span><span class="s2">=</span><span class="s0">pk</span><span class="s2">)</span>
+    <span class="s1">else</span><span class="s2">:</span>
+        <span class="s0">publisher </span><span class="s2">= </span><span class="s1">None</span>
+
+    <span class="s1">if </span><span class="s0">request</span><span class="s2">.</span><span class="s0">method </span><span class="s2">== </span><span class="s3">&quot;POST&quot;</span><span class="s2">:</span>
+            <span class="s0">form </span><span class="s2">= </span><span class="s0">PublisherForm</span><span class="s2">(</span><span class="s0">request</span><span class="s2">.</span><span class="s0">POST</span><span class="s2">, </span><span class="s0">instance</span><span class="s2">=</span><span class="s0">publisher</span><span class="s2">)</span>
+            <span class="s1">if </span><span class="s0">form</span><span class="s2">.</span><span class="s0">is_valid</span><span class="s2">():</span>
+                <span class="s0">updated_publisher </span><span class="s2">= </span><span class="s0">form</span><span class="s2">.</span><span class="s0">save</span><span class="s2">()</span>
+                <span class="s1">if </span><span class="s0">publisher </span><span class="s1">is None</span><span class="s2">:</span>
+                    <span class="s0">messages</span><span class="s2">.</span><span class="s0">success</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s3">f'Publisher &quot;</span><span class="s1">{</span><span class="s0">updated_publisher</span><span class="s1">}</span><span class="s3">&quot; was created.'</span><span class="s2">)</span>
+                <span class="s1">else</span><span class="s2">:</span>
+                    <span class="s0">messages</span><span class="s2">.</span><span class="s0">success</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s3">f'Publisher &quot;</span><span class="s1">{</span><span class="s0">updated_publisher</span><span class="s1">}</span><span class="s3">&quot; was updated.'</span><span class="s2">)</span>
+                <span class="s1">return </span><span class="s0">redirect</span><span class="s2">(</span><span class="s3">&quot;publisher_edit&quot;</span><span class="s2">,</span><span class="s0">updated_publisher</span><span class="s2">.</span><span class="s0">pk</span><span class="s2">)</span>
+    <span class="s1">else</span><span class="s2">:</span>
+        <span class="s0">form </span><span class="s2">= </span><span class="s0">PublisherForm</span><span class="s2">(</span><span class="s0">instance</span><span class="s2">=</span><span class="s0">publisher</span><span class="s2">)</span>
+
+    <span class="s1">return </span><span class="s0">render</span><span class="s2">( </span><span class="s0">request</span><span class="s2">,</span><span class="s3">&quot;reviews/instance-form.html&quot;</span><span class="s2">,{</span>
+        <span class="s3">&quot;method&quot;</span><span class="s2">: </span><span class="s0">request</span><span class="s2">.</span><span class="s0">method</span><span class="s2">,</span>
+        <span class="s3">&quot;form&quot;</span><span class="s2">: </span><span class="s0">form</span><span class="s2">,</span>
+        <span class="s3">&quot;instance&quot;</span><span class="s2">: </span><span class="s0">publisher</span><span class="s2">,  </span><span class="s4"># 🔹 thêm instance</span>
+        <span class="s3">&quot;model_type&quot;</span><span class="s2">: </span><span class="s3">&quot;Publisher&quot;</span>
+    <span class="s2">})</span>
+<span class="s1">from </span><span class="s0">django</span><span class="s2">.</span><span class="s0">utils </span><span class="s1">import </span><span class="s0">timezone</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">models </span><span class="s1">import </span><span class="s0">Book</span><span class="s2">, </span><span class="s0">Review</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">forms </span><span class="s1">import </span><span class="s0">ReviewForm</span>
+
+<span class="s1">def </span><span class="s0">review_edit</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s0">book_pk</span><span class="s2">, </span><span class="s0">review_pk</span><span class="s2">=</span><span class="s1">None</span><span class="s2">):</span>
+    <span class="s0">book </span><span class="s2">= </span><span class="s0">get_object_or_404</span><span class="s2">(</span><span class="s0">Book</span><span class="s2">, </span><span class="s0">pk</span><span class="s2">=</span><span class="s0">book_pk</span><span class="s2">)</span>
+
+    <span class="s0">review </span><span class="s2">= </span><span class="s1">None</span>
+    <span class="s1">if </span><span class="s0">review_pk </span><span class="s1">is not None</span><span class="s2">:</span>
+        <span class="s0">review </span><span class="s2">= </span><span class="s0">get_object_or_404</span><span class="s2">(</span><span class="s0">Review</span><span class="s2">, </span><span class="s0">pk</span><span class="s2">=</span><span class="s0">review_pk</span><span class="s2">, </span><span class="s0">book</span><span class="s2">=</span><span class="s0">book</span><span class="s2">)</span>
+
+    <span class="s1">if </span><span class="s0">request</span><span class="s2">.</span><span class="s0">method </span><span class="s2">== </span><span class="s3">&quot;POST&quot;</span><span class="s2">:</span>
+        <span class="s0">form </span><span class="s2">= </span><span class="s0">ReviewForm</span><span class="s2">(</span><span class="s0">request</span><span class="s2">.</span><span class="s0">POST</span><span class="s2">, </span><span class="s0">instance</span><span class="s2">=</span><span class="s0">review</span><span class="s2">)</span>
+        <span class="s1">if </span><span class="s0">form</span><span class="s2">.</span><span class="s0">is_valid</span><span class="s2">():</span>
+            <span class="s0">obj </span><span class="s2">= </span><span class="s0">form</span><span class="s2">.</span><span class="s0">save</span><span class="s2">(</span><span class="s0">commit</span><span class="s2">=</span><span class="s1">False</span><span class="s2">)   </span><span class="s4"># cần gắn book thủ công</span>
+            <span class="s0">obj</span><span class="s2">.</span><span class="s0">book </span><span class="s2">= </span><span class="s0">book</span>
+            <span class="s1">if </span><span class="s0">review </span><span class="s1">is not None</span><span class="s2">:</span>
+                <span class="s0">obj</span><span class="s2">.</span><span class="s0">date_edited </span><span class="s2">= </span><span class="s0">timezone</span><span class="s2">.</span><span class="s0">now</span><span class="s2">()</span>
+            <span class="s0">obj</span><span class="s2">.</span><span class="s0">save</span><span class="s2">()</span>
+
+            <span class="s0">messages</span><span class="s2">.</span><span class="s0">success</span><span class="s2">(</span>
+                <span class="s0">request</span><span class="s2">,</span>
+                <span class="s3">f'Review for &quot;</span><span class="s1">{</span><span class="s0">book</span><span class="s2">.</span><span class="s0">title</span><span class="s1">}</span><span class="s3">&quot; ' </span><span class="s2">+ (</span><span class="s3">'updated' </span><span class="s1">if </span><span class="s0">review </span><span class="s1">else </span><span class="s3">'created'</span><span class="s2">) + </span><span class="s3">'.'</span>
+            <span class="s2">)</span>
+            <span class="s1">return </span><span class="s0">redirect</span><span class="s2">(</span><span class="s3">&quot;book_detail&quot;</span><span class="s2">, </span><span class="s0">book</span><span class="s2">.</span><span class="s0">pk</span><span class="s2">)</span>
+    <span class="s1">else</span><span class="s2">:</span>
+        <span class="s0">form </span><span class="s2">= </span><span class="s0">ReviewForm</span><span class="s2">(</span><span class="s0">instance</span><span class="s2">=</span><span class="s0">review</span><span class="s2">)</span>
+        <span class="s0">context </span><span class="s2">= {</span>
+            <span class="s3">&quot;form&quot;</span><span class="s2">: </span><span class="s0">form</span><span class="s2">,</span>
+            <span class="s3">&quot;instance&quot;</span><span class="s2">: </span><span class="s0">review</span><span class="s2">,  </span><span class="s4"># để instance-form.html biết Create/Save</span>
+            <span class="s3">&quot;model_type&quot;</span><span class="s2">: </span><span class="s3">&quot;Review&quot;</span><span class="s2">,</span>
+            <span class="s3">&quot;related_model_type&quot;</span><span class="s2">: </span><span class="s3">&quot;Book&quot;</span><span class="s2">,  </span><span class="s4"># bài yêu cầu hiển thị info đối tượng liên quan</span>
+            <span class="s3">&quot;related_instance&quot;</span><span class="s2">: </span><span class="s0">book</span><span class="s2">,</span>
+        <span class="s2">}</span>
+        <span class="s1">return </span><span class="s0">render</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s3">&quot;reviews/instance-form.html&quot;</span><span class="s2">, </span><span class="s0">context</span><span class="s2">)</span>
+
+    <span class="s1">return </span><span class="s0">render</span><span class="s2">(</span>
+        <span class="s0">request</span><span class="s2">,</span>
+        <span class="s3">&quot;reviews/instance-form.html&quot;</span><span class="s2">,</span>
+        <span class="s2">{</span>
+            <span class="s3">&quot;form&quot;</span><span class="s2">: </span><span class="s0">form</span><span class="s2">,</span>
+            <span class="s3">&quot;instance&quot;</span><span class="s2">: </span><span class="s0">review</span><span class="s2">,             </span><span class="s4"># None nếu tạo mới</span>
+            <span class="s3">&quot;model_type&quot;</span><span class="s2">: </span><span class="s3">&quot;Review&quot;</span><span class="s2">,         </span><span class="s4"># để hiện New/Editing Review</span>
+            <span class="s3">&quot;related_model_type&quot;</span><span class="s2">: </span><span class="s3">&quot;Book&quot;</span><span class="s2">,   </span><span class="s4"># để show For Book ...</span>
+            <span class="s3">&quot;related_instance&quot;</span><span class="s2">: </span><span class="s0">book</span><span class="s2">,</span>
+        <span class="s2">},</span>
+    <span class="s2">)</span>
+
+<span class="s1">from </span><span class="s0">django</span><span class="s2">.</span><span class="s0">shortcuts </span><span class="s1">import </span><span class="s0">render</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">models </span><span class="s1">import </span><span class="s0">Book</span><span class="s2">, </span><span class="s0">Contributor</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">forms </span><span class="s1">import </span><span class="s0">SearchForm</span>
+
+<span class="s1">def </span><span class="s0">book_search</span><span class="s2">(</span><span class="s0">request</span><span class="s2">):</span>
+    <span class="s0">form </span><span class="s2">= </span><span class="s0">SearchForm</span><span class="s2">(</span><span class="s0">request</span><span class="s2">.</span><span class="s0">GET </span><span class="s1">or None</span><span class="s2">)</span>
+    <span class="s0">search_text </span><span class="s2">= </span><span class="s3">&quot;&quot;</span>
+    <span class="s0">books </span><span class="s2">= []</span>
+
+    <span class="s1">if </span><span class="s0">form</span><span class="s2">.</span><span class="s0">is_valid</span><span class="s2">():</span>
+        <span class="s0">search_text </span><span class="s2">= </span><span class="s0">form</span><span class="s2">.</span><span class="s0">cleaned_data</span><span class="s2">.</span><span class="s0">get</span><span class="s2">(</span><span class="s3">'search'</span><span class="s2">)</span>
+        <span class="s0">search_in </span><span class="s2">= </span><span class="s0">form</span><span class="s2">.</span><span class="s0">cleaned_data</span><span class="s2">.</span><span class="s0">get</span><span class="s2">(</span><span class="s3">'search_in'</span><span class="s2">, </span><span class="s3">'title'</span><span class="s2">)</span>
+
+        <span class="s1">if </span><span class="s0">search_text</span><span class="s2">:  </span><span class="s4"># chỉ tìm nếu có nhập từ khóa</span>
+            <span class="s1">if </span><span class="s0">search_in </span><span class="s2">== </span><span class="s3">'title'</span><span class="s2">:</span>
+                <span class="s0">books </span><span class="s2">= </span><span class="s0">Book</span><span class="s2">.</span><span class="s0">objects</span><span class="s2">.</span><span class="s0">filter</span><span class="s2">(</span><span class="s0">title__icontains</span><span class="s2">=</span><span class="s0">search_text</span><span class="s2">)</span>
+
+            <span class="s1">elif </span><span class="s0">search_in </span><span class="s2">== </span><span class="s3">'contributor'</span><span class="s2">:</span>
+                <span class="s4"># tìm contributors theo first_names hoặc last_names</span>
+                <span class="s0">contributors </span><span class="s2">= (</span>
+                    <span class="s0">Contributor</span><span class="s2">.</span><span class="s0">objects</span><span class="s2">.</span><span class="s0">filter</span><span class="s2">(</span><span class="s0">first_names__icontains</span><span class="s2">=</span><span class="s0">search_text</span><span class="s2">) |</span>
+                    <span class="s0">Contributor</span><span class="s2">.</span><span class="s0">objects</span><span class="s2">.</span><span class="s0">filter</span><span class="s2">(</span><span class="s0">last_names__icontains</span><span class="s2">=</span><span class="s0">search_text</span><span class="s2">)</span>
+                <span class="s2">)</span>
+                <span class="s4"># lấy sách từ contributors tìm được</span>
+                <span class="s0">books </span><span class="s2">= </span><span class="s0">Book</span><span class="s2">.</span><span class="s0">objects</span><span class="s2">.</span><span class="s0">filter</span><span class="s2">(</span><span class="s0">contributors__in</span><span class="s2">=</span><span class="s0">contributors</span><span class="s2">).</span><span class="s0">distinct</span><span class="s2">()</span>
+
+    <span class="s0">context </span><span class="s2">= {</span>
+        <span class="s3">&quot;form&quot;</span><span class="s2">: </span><span class="s0">form</span><span class="s2">,</span>
+        <span class="s3">&quot;search_text&quot;</span><span class="s2">: </span><span class="s0">search_text</span><span class="s2">,</span>
+        <span class="s3">&quot;books&quot;</span><span class="s2">: </span><span class="s0">books</span><span class="s2">,</span>
+    <span class="s2">}</span>
+    <span class="s1">return </span><span class="s0">render</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s3">&quot;reviews/search_results.html&quot;</span><span class="s2">, </span><span class="s0">context</span><span class="s2">)</span>
+
+<span class="s1">from </span><span class="s0">django</span><span class="s2">.</span><span class="s0">shortcuts </span><span class="s1">import </span><span class="s0">render</span><span class="s2">, </span><span class="s0">get_object_or_404</span>
+<span class="s1">from </span><span class="s2">.</span><span class="s0">models </span><span class="s1">import </span><span class="s0">Book</span><span class="s2">, </span><span class="s0">Review   </span><span class="s4"># Review chỉ cần nếu bạn dùng ở nơi khác</span>
+
+<span class="s1">def </span><span class="s0">book_detail</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s0">pk</span><span class="s2">):</span>
+    <span class="s0">book </span><span class="s2">= </span><span class="s0">get_object_or_404</span><span class="s2">(</span><span class="s0">Book</span><span class="s2">, </span><span class="s0">pk</span><span class="s2">=</span><span class="s0">pk</span><span class="s2">)</span>
+    <span class="s0">reviews </span><span class="s2">= </span><span class="s0">book</span><span class="s2">.</span><span class="s0">reviews</span><span class="s2">.</span><span class="s0">all</span><span class="s2">().</span><span class="s0">order_by</span><span class="s2">(</span><span class="s3">'-date_created'</span><span class="s2">)</span>
+    <span class="s0">context </span><span class="s2">= {</span>
+        <span class="s3">&quot;book&quot;</span><span class="s2">: </span><span class="s0">book</span><span class="s2">,</span>
+        <span class="s3">&quot;reviews&quot;</span><span class="s2">: </span><span class="s0">reviews</span><span class="s2">,</span>
+        <span class="s3">&quot;book_rating&quot;</span><span class="s2">: </span><span class="s0">getattr</span><span class="s2">(</span><span class="s0">book</span><span class="s2">, </span><span class="s3">&quot;rating&quot;</span><span class="s2">, </span><span class="s1">None</span><span class="s2">),  </span><span class="s4"># nếu bạn hiển thị rating</span>
+    <span class="s2">}</span>
+    <span class="s1">return </span><span class="s0">render</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s3">&quot;reviews/book_detail.html&quot;</span><span class="s2">, </span><span class="s0">context</span><span class="s2">)</span>
+
+
+<span class="s1">def </span><span class="s0">book_list</span><span class="s2">(</span><span class="s0">request</span><span class="s2">):</span>
+    <span class="s0">books </span><span class="s2">= </span><span class="s0">Book</span><span class="s2">.</span><span class="s0">objects</span><span class="s2">.</span><span class="s0">all</span><span class="s2">()</span>
+    <span class="s1">return </span><span class="s0">render</span><span class="s2">(</span><span class="s0">request</span><span class="s2">, </span><span class="s3">'reviews/book_list.html'</span><span class="s2">, {</span><span class="s3">'books_list'</span><span class="s2">: </span><span class="s0">books</span><span class="s2">})</span>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

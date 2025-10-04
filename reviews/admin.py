@@ -23,10 +23,34 @@ class BookAdmin(admin.ModelAdmin):
         """ '9780316769174' => True """
         return bool(obj.isbn)
 
+# @admin.register(Contributor)
+# class ContributorAdmin(admin.ModelAdmin):
+#     list_display = ('display_name',)
+#     ordering = ('last_names', 'first_names')
+#     search_fields = ('last_names', 'first_names')
+#
+#     def display_name(self, obj):
+#         return obj.initialled_name()
+#     display_name.short_description = 'CONTRIBUTOR'
+
+@admin.register(Contributor)
+class ContributorAdmin(admin.ModelAdmin):
+    # Hiển thị 2 cột đúng yêu cầu
+    list_display = ('last_names', 'first_names')
+
+    # Cho phép sắp xếp theo Last rồi First
+    ordering = ('last_names', 'first_names')
+
+    # Ô search: '^' = startswith (tương đương __startswith)
+    # => gõ "Sa" sẽ trả về "Salinger", ...
+    search_fields = ('^last_names', 'first_names')
+
+    # Bộ lọc bên phải theo Last Names
+    list_filter = ('last_names',)
+
 
 # Register your models here.
 admin.site.register(Publisher)
-admin.site.register(Contributor)
 admin.site.register(Book, BookAdmin)
 admin.site.register(BookContributor)
 admin.site.register(Review)

@@ -20,21 +20,28 @@ urls.py</font>
 <span class="s0"># from django.urls import path</span>
 <span class="s0"># from . import views</span>
 <span class="s0"># urlpatterns = [</span>
-<span class="s0">#     path('', views.welcome_view, name='welcome_view'),</span>
-<span class="s0"># ]</span>
-
-<span class="s0"># from django.urls import path</span>
-<span class="s0"># from . import views</span>
-<span class="s0"># urlpatterns = [</span>
+<span class="s0">#     path('publishers/&lt;int:pk&gt;/', views.publisher_edit, name='publisher_edit'),</span>
+<span class="s0">#     path('publishers/new/', views.publisher_edit, name='publisher_create'),</span>
 <span class="s0">#     path('books/', views.book_list, name='book_list'),</span>
+<span class="s0">#     path('books/&lt;int:id&gt;/', views.book_detail, name='book_detail'),</span>
+<span class="s0">#     path('book-search/', views.book_search, name='book_search'),</span>
+<span class="s0">#     path('books/&lt;int:book_pk&gt;/reviews/new/', views.review_edit, name='review_create'),</span>
+<span class="s0">#     path('books/&lt;int:book_pk&gt;/reviews/&lt;int:review_pk&gt;/', views.review_edit, name='review_edit')</span>
 <span class="s0"># ]</span>
-
+<span class="s2">from </span><span class="s1">django</span><span class="s3">.</span><span class="s1">contrib </span><span class="s2">import </span><span class="s1">admin</span>
 <span class="s2">from </span><span class="s1">django</span><span class="s3">.</span><span class="s1">urls </span><span class="s2">import </span><span class="s1">path</span>
 <span class="s2">from </span><span class="s3">. </span><span class="s2">import </span><span class="s1">views</span>
+
 <span class="s1">urlpatterns </span><span class="s3">= [</span>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'publishers/&lt;int:pk&gt;/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">publisher_edit</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'publisher_edit'</span><span class="s3">),</span>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'publishers/new/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">publisher_edit</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'publisher_create'</span><span class="s3">),</span>
+
     <span class="s1">path</span><span class="s3">(</span><span class="s4">'books/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">book_list</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'book_list'</span><span class="s3">),</span>
-    <span class="s1">path</span><span class="s3">(</span><span class="s4">&quot;books/&lt;int:id&gt;/&quot;</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">book_detail</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">&quot;book_detail&quot;</span><span class="s3">),</span>
-<span class="s3">]</span>
-</pre>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'books/&lt;int:pk&gt;/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">book_detail</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'book_detail'</span><span class="s3">),</span>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'book-search/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">book_search</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'book_search'</span><span class="s3">),</span>
+
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'books/&lt;int:book_pk&gt;/reviews/new/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">review_edit</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'review_create'</span><span class="s3">),</span>
+    <span class="s1">path</span><span class="s3">(</span><span class="s4">'books/&lt;int:book_pk&gt;/reviews/&lt;int:review_pk&gt;/'</span><span class="s3">, </span><span class="s1">views</span><span class="s3">.</span><span class="s1">review_edit</span><span class="s3">, </span><span class="s1">name</span><span class="s3">=</span><span class="s4">'review_edit'</span><span class="s3">),</span>
+<span class="s3">]</span></pre>
 </body>
 </html>

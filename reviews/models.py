@@ -14,18 +14,30 @@ class Publisher(models.Model):
         return self.name
 
 
+# class Contributor(models.Model):
+#     """A contributor to a Book, e.g. author, editor, coauthor."""
+#     first_names = models.CharField(
+#         max_length=50,
+#         help_text="The contributor's first name or names.")
+#     last_names = models.CharField(
+#         max_length=50,
+#         help_text="The contributor's last name or names.")
+#     email = models.EmailField(help_text="The contact email for the contributor.")
+#
+#     def __str__(self):
+#         return self.first_names
+
 class Contributor(models.Model):
-    """A contributor to a Book, e.g. author, editor, coauthor."""
-    first_names = models.CharField(
-        max_length=50,
-        help_text="The contributor's first name or names.")
-    last_names = models.CharField(
-        max_length=50,
-        help_text="The contributor's last name or names.")
-    email = models.EmailField(help_text="The contact email for the contributor.")
+    first_names = models.CharField(max_length=100)
+    last_names = models.CharField(max_length=100)
+
+    def initialled_name(self):
+        # Tạo chuỗi chứa chữ cái đầu của mỗi phần tên
+        initials = ''.join([name[0] for name in self.first_names.split()])
+        return f"{self.last_names}, {initials}"
 
     def __str__(self):
-        return self.first_names
+        return self.initialled_name()  # Sử dụng phương thức initialled_name để hiển thị
 # Create your models here.
 class Book(models.Model):
      """A published book."""
@@ -77,17 +89,8 @@ class Review(models.Model):
      book = models.ForeignKey(
          Book,
          on_delete=models.CASCADE,
+         related_name="reviews",
          help_text="The Book that this review is for.")
 
 from django.db import models
-class Contributor(models.Model):
-    first_names = models.CharField(max_length=100)
-    last_names = models.CharField(max_length=100)
 
-    def initialled_name(self):
-        # Tạo chuỗi chứa chữ cái đầu của mỗi phần tên
-        initials = ''.join([name[0] for name in self.first_names.split()])
-        return initials
-
-    def __str__(self):
-        return self.initialled_name()  # Sử dụng phương thức initialled_name để hiển thị
