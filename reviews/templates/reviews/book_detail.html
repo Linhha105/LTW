@@ -1,37 +1,50 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="container mt-3">
-  <h4>Book Details</h4>
+  <h3 style="font-family:'Times New Roman', Times, serif;">Book Details</h3>
   <hr>
   <p><span class="text-info">Title:</span> {{ book.title }}</p>
   <p><span class="text-info">Publisher:</span> {{ book.publisher }}</p>
   <p><span class="text-info">Publication Date:</span> {{ book.publication_date }}</p>
   <p><span class="text-info">Overall Rating:</span>
-    <span class="badge badge-primary">{{ book_rating }}</span>
+    <span class="badge badge-primary" style="border-radius:50px; padding:0.4em 0.8em;">
+      {{ book_rating }}
+    </span>
   </p>
 
-  <h4>Review Comments</h4>
+  <h4 style="font-family:'Times New Roman', Times, serif;">Review Comments</h4>
   <hr>
-   <a href="{% url 'review_create' book.pk %}" class="btn btn-success mb-3">
-  Add Review
-</a>
-  {% for review in reviews %}
-    <div class="card mb-3">
-      <div class="card-body">
-        <p><span class="text-info">Review comment:</span> {{ review.content }}</p>
-        <p><span class="text-info">Created on:</span> {{ review.date_created }}</p>
-        {% if review.date_edited %}
-        <p><span class="text-info">Modified on:</span> {{ review.date_edited }}</p>
-        {% endif %}
-        <p><span class="text-info">Rating:</span> <span class="badge badge-secondary">{{ review.rating }}</span></p>
-        <p><span class="text-info">Creator:</span> {{ review.creator }}</p>
-         <a href="{% url 'review_edit' book.pk review.pk %}" class="btn btn-sm btn-warning mt-2">
-         Edit Review
-        </a>
+
+  <!-- Thụt lề sâu hơn bằng ml-5 -->
+  <div class="ml-5">
+    {% for review in reviews %}
+      <div class="card mb-2">
+        <div class="card-body">
+          <p><span class="text-info">Review comment:</span> {{ review.content }}</p>
+          <p><span class="text-info">Created on:</span> {{ review.date_created }}</p>
+          {% if review.date_edited %}
+          <p><span class="text-info">Modified on:</span> {{ review.date_edited }}</p>
+          {% endif %}
+          <p>
+            <span class="text-info">Rating:</span>
+            <span class="badge badge-secondary" style="border-radius:50px; padding:0.4em 0.8em;">
+              {{ review.rating }}
+            </span>
+          </p>
+          <p><span class="text-info">Creator:</span> {{ review.creator }}</p>
+        </div>
       </div>
-    </div>
-  {% empty %}
-    <p class="text-muted">No reviews yet.</p>
-  {% endfor %}
+
+      <p>
+        <a href="{% url 'review_edit' book.pk review.pk %}" class="text-primary">
+          Edit Review
+        </a>
+      </p>
+    {% empty %}
+      <p class="text-muted">No reviews yet.</p>
+    {% endfor %}
+  </div>
+
+  <a href="{% url 'review_create' book.pk %}" class="btn btn-primary mt-3">Add Review</a>
 </div>
 {% endblock %}

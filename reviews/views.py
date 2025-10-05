@@ -94,17 +94,15 @@ def book_search(request):
         search_text = form.cleaned_data.get('search')
         search_in = form.cleaned_data.get('search_in', 'title')
 
-        if search_text:  # chỉ tìm nếu có nhập từ khóa
+        if search_text:
             if search_in == 'title':
                 books = Book.objects.filter(title__icontains=search_text)
 
             elif search_in == 'contributor':
-                # tìm contributors theo first_names hoặc last_names
                 contributors = (
                         Contributor.objects.filter(first_names__icontains=search_text) |
                         Contributor.objects.filter(last_names__icontains=search_text)
                 )
-                # lấy sách từ contributors tìm được
                 books = Book.objects.filter(contributors__in=contributors).distinct()
 
     context = {

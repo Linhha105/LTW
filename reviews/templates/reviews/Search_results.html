@@ -9,7 +9,7 @@
 {% endblock %}
 
 {% block content %}
-  <h2>Search for Books</h2>
+  <h1 class="sr-heading sr-heading-main">Search for Books</h1>
 
   <form method="get" action="{% url 'book_search' %}">
     {{ form.as_p }}
@@ -17,22 +17,50 @@
   </form>
 
   {% if form.is_valid and search_text %}
-    <h3>Search Results for <em>{{ search_text }}</em></h3>
+    <h2 class="sr-heading sr-heading-results">Search Results for <em>{{ search_text }}</em></h2>
   {% endif %}
+  <style>
+     .sr-heading{
+      font-family: "Times New Roman", Times, serif !important;
+      font-weight: 400 !important;      /* mỏng hơn */
+      color: #343a40;
+      letter-spacing: 0;
+      line-height: 1.0;
+      margin-bottom: .75rem;
+    }
+    .sr-h-main{ font-size: 2.55rem; }     /* Search for Books */
+    .sr-h-results{ font-size: 2.35rem; }  /* Search Results for ... */
 
+
+    .sr-line{
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      font-size: 1.125rem;   /* ~18px */
+      line-height: 1.35;
+      font-weight: 400;      /* không in đậm */
+      letter-spacing: 0;
+    }
+    .sr-teal { color: #17a2b8 !important;font-weight: 400 !important; }
+    .sr-blue { color: #007bff !important;font-weight: 400 !important; }
+    a.sr-blue:hover { text-decoration: underline; }
+  </style>
   {% if books %}
     <ul class="list-group">
       {% for book in books %}
-        <li class="list-group-item">
-          <strong>
-              {{ book.title }}
-          </strong>
-          <div>
-            {% for c in book.contributors.all %}
-              {{ c.last_names }} {{ c.first_names }}{% if not forloop.last %}, {% endif %}
-            {% empty %}
-              <em>No contributors</em>
-            {% endfor %}
+        <li class="list-group-item py-3">
+          <div class="mb-1">
+            <span class="font-weight-bold sr-teal sr-equal">Title:</span>
+            <a href="{% url 'book_detail' book.pk %}"
+               class="sr-link-blue sr-equal">
+             {{ book.title }}{% if book.isbn %} ({{ book.isbn }}){% endif %}
+            </a>
+          <div class="mt-1">
+          <span class="font-weight-bold sr-teal sr-equal">Contributors:</span>
+          {% for c in book.contributors.all %}
+            {{ c.first_names }} {{ c.last_names }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+            <em>No contributors</em>
+          {% endfor %}
           </div>
         </li>
       {% endfor %}

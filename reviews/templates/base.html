@@ -1,4 +1,5 @@
-<!doctype html>
+{% load static %}
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <!-- Required meta tags -->
@@ -11,19 +12,32 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     <title>{% block title %}Bookr{% endblock %}</title>
-    <style type="text/css">
-      .navbar {
-        min-height: 100px;
-        font-size: 25px;
-      }
-      .navbar-brand {
-        font-size: 25px;
-      }
-    </style>
+      <style type="text/css">
+          .navbar {
+            min-height: 100px;
+            font-size: 25px;
+          }
+          .navbar-brand {
+            font-size: 25px;
+          }
+          .bg-success-light {
+            background-color: #d4edda !important;
+            min-height: calc(100vh - 100px);
+          }
+          .brand-logo {
+              width: 150px;   /* tăng size (40 → 60) */
+              height: auto;
+              object-fit: contain;
+              margin-right: .5rem;
+          }
+      </style>
   </head>
   <body>
         <nav class="navbar navbar-expand-sm navbar-dark bg-dark sticky-top">
-          <a class="navbar-brand" href="/">Book Review</a>
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="{% static 'images/bookr_logo.png' %}" alt="BOOKR logo" class="brand-logo">
+            <span class="d-flex flex-column lh-1">  </span>
+        </a>
           <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
@@ -49,7 +63,7 @@
             </form>
           </div>
         </nav>
-        <div class="container-fluid">
+        <div class="container-fluid bg-success-light pt-3">
     {% if messages %}
         {% for message in messages %}
             <div class="alert alert-{% if message.level_tag == 'error' %}danger{% else %}{{ message.level_tag }}{% endif %}" role="alert">
@@ -59,15 +73,16 @@
     {% endif %}
          {% block content %}
         {% endblock %}
-        </div>
   <!-- Copyright -->
   <footer class="page-footer font-small blue">
     <div class="footer-copyright text-center py-3">&copy;© 2022 Copyright:
       <a href="https://www.packtpub.com"> Packt Publications</a>
-      <p>Website by: Packt Publications</p>
-      <p>Contact information: <a href="mailto:email@example.com">email@example.com</a></p>
+      <p class="mb-0">Website by: Packt Publications</p>
+      <p class="mb-0">Contact information: <a href="mailto:email@example.com">email@example.com</a></p>
     </div>
   </footer>
+        </div>
   <!-- Copyright -->
   </body>
 </html>
+
